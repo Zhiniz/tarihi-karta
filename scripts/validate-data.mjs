@@ -28,7 +28,7 @@ for (const p of persons) {
 }
 // у каждой личности есть тема; связи симметричны
 const inTopic = new Set(topics.flatMap((t) => t.persons));
-for (const p of persons) if (!inTopic.has(p.id)) errors.push(`${p.id}: не входит ни в одну тему`);
+for (const p of persons) if (p.status !== 'draft' && !inTopic.has(p.id)) errors.push(`${p.id}: не входит ни в одну тему`);
 const byId = new Map(persons.map((p) => [p.id, p]));
 for (const p of persons) for (const r of p.related ?? []) if (byId.has(r) && !byId.get(r).related.includes(p.id)) warns.push(`related not symmetric: ${p.id} → ${r}`);
 // темы

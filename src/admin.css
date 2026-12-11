@@ -1,0 +1,40 @@
+body.admin { display: block; height: auto; min-height: 100dvh; }
+body.admin .top { position: sticky; top: 0; z-index: 2000; }
+#a-nav a { color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 999px; }
+.admin-grid { display: grid; grid-template-columns: 260px minmax(380px, 1fr) minmax(380px, 1fr); gap: 1rem; padding: 1rem; align-items: start; }
+.a-side { position: sticky; top: 5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem; max-height: calc(100dvh - 6rem); overflow: auto; }
+.a-actions { display: grid; gap: 0.4rem; margin-bottom: 0.6rem; }
+.a-actions .btn { font-size: 0.82rem; padding: 0.45rem 0.7rem; text-align: center; cursor: pointer; }
+.a-main, .a-right { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+.a-right { position: sticky; top: 5rem; max-height: calc(100dvh - 6rem); overflow: auto; }
+.a-main h2, .a-right h2 { margin: 0 0 0.6rem; color: var(--green); font-size: 1.1rem; }
+.a-map { height: 260px; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 0.8rem; }
+.card.static { position: static; transform: none; visibility: visible; width: auto; box-shadow: none; border: 1px solid var(--line); border-radius: 12px; overflow: visible; }
+.card.static .card-tools, .card.static .sheet-handle { display: none; }
+.f { display: grid; gap: 0.2rem; font-size: 0.82rem; font-weight: 600; margin: 0.3rem 0; }
+.f input, .f select, .f textarea, .pair input, .pair textarea, fieldset input { width: 100%; font: inherit; font-size: 0.88rem; border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.5rem; background: var(--card); color: var(--ink); }
+.f small { font-weight: 400; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.3rem 0; align-items: start; }
+.pair b { font-size: 0.8rem; }
+.pair .f { margin: 0.1rem 0 0; }
+.step-row { display: grid; grid-template-columns: 2rem 5rem 1fr 1fr; gap: 0.4rem; align-items: end; border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem; margin: 0.4rem 0; background: var(--mint); }
+.step-row .n { background: var(--green); color: #fff; border-radius: 50%; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; font-size: 0.8rem; }
+.step-row .places { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.row-btns { display: flex; gap: 0.2rem; justify-content: flex-end; }
+.row-btns button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 0.2rem 0.4rem; }
+.pchip { background: var(--card); border: 1px solid var(--green-2); border-radius: 999px; padding: 0 0.2rem 0 0.6rem; font-size: 0.78rem; }
+.pchip button { border: 0; background: none; font-size: 1rem; }
+.btn.sm { padding: 0.2rem 0.6rem; font-size: 0.78rem; }
+.btn.danger { background: var(--danger); }
+.btn[aria-pressed='true'] { background: #f59e0b; color: #000; }
+.pending { display: grid; gap: 0.4rem; background: #fff4d6; border: 1px solid #f59e0b; border-radius: 10px; padding: 0.6rem; margin: 0.4rem 0; color: #3a2f0f; }
+.ready { border-radius: 10px; padding: 0.5rem 0.8rem; margin-bottom: 0.6rem; font-size: 0.85rem; }
+.ready.warn { background: #fff4d6; border: 1px solid #f59e0b; color: #5b3500; }
+.ready.good { background: #dcfce7; border: 1px solid var(--ok); color: #14532d; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 0.5rem 0; padding: 0.5rem; }
+.opt-row { grid-template-columns: 3rem 1fr 1fr; align-items: center; }
+.radio { font-size: 0.8rem; white-space: nowrap; }
+.radio input { width: auto; }
+@media (max-width: 1100px) { .admin-grid { grid-template-columns: 1fr; } .a-side, .a-right { position: static; max-height: none; } }
+@media (max-width: 800px) { .grid2, .pair { grid-template-columns: 1fr; } .step-row { grid-template-columns: 2rem 1fr; } .step-row .places { grid-column: 1 / -1; } }

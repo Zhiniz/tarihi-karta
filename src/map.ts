@@ -8,7 +8,7 @@ import { enableOfflineBase, refreshOfflineLabels } from './offline-base';
 
 export const KZ_BOUNDS = L.latLngBounds([40.5, 46.5], [55.5, 87.5]);
 export const map = L.map('map', { zoomControl: false, worldCopyJump: true, minZoom: 3, attributionControl: true }).fitBounds(KZ_BOUNDS);
-L.control.zoom({ position: 'topright', zoomInTitle: t('zoomIn'), zoomOutTitle: t('zoomOut') }).addTo(map);
+L.control.zoom({ position: 'topleft', zoomInTitle: t('zoomIn'), zoomOutTitle: t('zoomOut') }).addTo(map);
 
 export const handlers = {
   onPerson: (_id: string) => {},
@@ -70,29 +70,49 @@ export function padding() {
 }
 
 // ---------- аватары личностей ----------
-/** Раскладываем аватары, у которых совпадает точка, по кругу в пикселях (пересчёт при смене масштаба). */
+/** Раскладка аватаров: близкие точки разводим в пикселях (релаксация), при увеличении масштаба они возвращаются к своим местам. */
 function layoutMarkers() {
-  const groups = new Map<string, { m: L.Marker; base: L.LatLng }[]>();
-  markerEntries.forEach((e) => {
-    const g = groups.get(e.key) ?? [];
-    g.push({ m: e.marker, base: e.base });
-    groups.set(e.key, g);
-  });
-  groups.forEach((g) => {
-    if (g.length === 1) {
-      g[0].m.setLatLng(g[0].base);
-      return;
+  const n = markerEntries.length;
+  if (!n) return;
+  const D = 50; // минимальное расстояние между центрами, px
+  const base = markerEntries.map((e) => map.latLngToLayerPoint(e.base));
+  const pos = base.map((p, i) => L.point(p.x + (i % 3) * 0.01, p.y + (i % 5) * 0.01));
+  for (let it = 0; it < 40; it++) {
+    let moved = false;
+    for (let i = 0; i < n; i++)
+      for (let j = i + 1; j < n; j++) {
+        let dx = pos[j].x - pos[i].x;
+        let dy = pos[j].y - pos[i].y;
+        let d = Math.hypot(dx, dy);
+        if (d >= D) continue;
+        if (d < 0.5) {
+          const a = (i * 2.399 + j) % (2 * Math.PI);
+          dx = Math.cos(a);
+          dy = Math.sin(a);
+          d = 1;
+        }
+        const push = (D - d) / 2;
+        const ux = dx / d;
+        const uy = dy / d;
+        pos[i] = L.point(pos[i].x - ux * push, pos[i].y - uy * push);
+        pos[j] = L.point(pos[j].x + ux * push, pos[j].y + uy * push);
+        moved = true;
+      }
+    // не уходим далеко от исходной точки
+    for (let i = 0; i < n; i++) {
+      const dx = pos[i].x - base[i].x;
+      const dy = pos[i].y - base[i].y;
+      const d = Math.hypot(dx, dy);
+      const max = 90;
+      if (d > max) pos[i] = L.point(base[i].x + (dx / d) * max, base[i].y + (dy / d) * max);
     }
-    const c = map.latLngToLayerPoint(g[0].base);
-    const R = Math.max(30, (g.length * 48) / (2 * Math.PI));
-    g.forEach((e, i) => {
-      const a = (i / g.length) * 2 * Math.PI - Math.PI / 2;
-      e.m.setLatLng(map.layerPointToLatLng(L.point(c.x + R * Math.cos(a), c.y + R * Math.sin(a))));
-    });
-  });
+    if (!moved) break;
+  }
+  markerEntries.forEach((e, i) => e.marker.setLatLng(map.layerPointToLatLng(pos[i])));
 }
 const markerEntries: { key: string; marker: L.Marker; base: L.LatLng }[] = [];
 map.on('zoomend', layoutMarkers);
+map.on('viewreset', layoutMarkers);
 
 export function showPersons(list: Person[], selectedId: string | null) {
   currentList = list;
@@ -202,7 +222,8 @@ export function focusStep(p: Person, n: number, openPopup = true) {
 }
 
 export function fitAll() {
-  map.flyToBounds(KZ_BOUNDS, { duration: 0.6, ...padding() });
+  if (window.matchMedia('(max-width: 800px)').matches) map.flyTo([48.5, 67], 4, { duration: 0.6 });
+  else map.flyToBounds(KZ_BOUNDS, { duration: 0.6, ...padding() });
 }
 export function fitPersons(list: Person[]) {
   const pts = list.flatMap((p) => p.path.flatMap((s) => s.places)).map((k) => places[k]).filter(Boolean).map((pl) => L.latLng(pl.lat, pl.lng));
@@ -211,6 +232,7 @@ export function fitPersons(list: Person[]) {
 
 export function invalidate() {
   map.invalidateSize();
+  layoutMarkers();
 }
 export function refreshLang() {
   refreshOfflineLabels();

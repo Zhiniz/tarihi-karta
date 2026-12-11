@@ -4,34 +4,66 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Тарихи карта — Қазақстан тарихының тұлғалары картада. НЗМ, 9–10-сынып, ВСО-ға дайындық." />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#0b5d52" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <title>Тарихи карта — Қазақстан тарихы</title>
   </head>
   <body>
+    <a class="skip" href="#main" id="skip"></a>
     <header class="top">
       <div class="brand">
         <h1 id="title">Тарихи карта</h1>
         <p id="subtitle"></p>
       </div>
-      <div class="langs" role="group" aria-label="Тіл / Язык">
-        <button data-lang="kk">ҚАЗ</button><button data-lang="ru">РУС</button>
+      <nav id="nav" aria-label="Menu"></nav>
+      <div class="tools">
+        <button id="btn-board" class="tool-btn" aria-pressed="false">Aa</button>
+        <button id="btn-dark" class="tool-btn" aria-pressed="false">☾</button>
+        <button id="btn-fs" class="tool-btn">⛶</button>
+        <div class="langs" role="group" aria-label="Тіл / Язык">
+          <button data-lang="kk">ҚАЗ</button><button data-lang="ru">РУС</button>
+        </div>
       </div>
     </header>
-    <main class="layout">
-      <aside class="sidebar">
-        <input id="search" type="search" autocomplete="off" />
-        <div class="filters" role="group">
-          <button data-grade="0"></button><button data-grade="9"></button><button data-grade="10"></button>
+
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <button id="hero-hide" class="hero-hide" aria-label="Hide">×</button>
+      <h2 id="hero-title"></h2>
+      <p id="hero-text"></p>
+      <ul class="pills">
+        <li><span class="pill-ico" aria-hidden="true">✔</span><b id="pill1"></b><small id="pill1t"></small></li>
+        <li><span class="pill-ico" aria-hidden="true">👥</span><b id="pill2"></b><small id="pill2t"></small></li>
+        <li><span class="pill-ico" aria-hidden="true">📍</span><b id="pill3"></b><small id="pill3t"></small></li>
+      </ul>
+    </section>
+
+    <main id="main" tabindex="-1">
+      <div id="view-map" class="layout">
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+          <button class="side-close" id="side-close" aria-label="Close">×</button>
+          <div id="side-controls"></div>
+          <h2 id="list-head" class="list-head"></h2>
+          <ul id="list" class="list"></ul>
+        </aside>
+        <div class="map-wrap">
+          <div id="map" role="application"></div>
+          <div class="map-tools">
+            <button id="reset" class="map-btn" aria-label="reset">⟲</button>
+            <button id="btn-borders" class="map-btn txt" aria-pressed="false"></button>
+          </div>
+          <div id="offline-note" class="offline-note" hidden></div>
+          <div id="borders-panel" class="borders-panel" hidden></div>
+          <div id="timeline" class="timeline"></div>
         </div>
-        <h2><span id="persons-h"></span> <span id="count" class="count"></span></h2>
-        <ul id="list" class="list"></ul>
-      </aside>
-      <div class="map-wrap">
-        <div id="map"></div>
-        <button id="reset" class="reset" aria-label="reset">⟲</button>
+        <article id="card" class="card" aria-live="polite" aria-label="Card" data-sheet="half"></article>
+        <button id="list-toggle" class="fab"></button>
       </div>
-      <article id="card" class="card" aria-live="polite"></article>
+      <section id="view-quiz" class="view" hidden></section>
+      <section id="view-vso" class="view" hidden></section>
+      <section id="view-credits" class="view" hidden></section>
     </main>
+    <div id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

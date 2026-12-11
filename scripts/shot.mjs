@@ -1,0 +1,15 @@
+import { chromium } from '@playwright/test';
+const [, , url, out, w = '1400', h = '850', action = ''] = process.argv;
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: +w, height: +h }, serviceWorkers: 'block' });
+const p = await ctx.newPage();
+const errs = [];
+p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+p.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message));
+await p.goto(url);
+await p.waitForTimeout(1200);
+if (action) await p.evaluate(action);
+await p.waitForTimeout(1500);
+await p.screenshot({ path: out });
+console.log('errors:', JSON.stringify(errs.filter((e) => !/tile|ERR_|Failed to load resource/.test(e))));
+await b.close();
