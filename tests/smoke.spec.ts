@@ -160,3 +160,25 @@ test('офлайн: после первого визита сайт открыв
   await expect(page.locator('.leaflet-overlay-pane path').first()).toBeAttached({ timeout: 15000 });
   await context.setOffline(false);
 });
+
+test('полировка: сравнение, QR, карточки повторения, вариант ВСО', async ({ page }) => {
+  const errs = watchErrors(page);
+  await page.goto('/#/p/kashaubaev');
+  await page.locator('[data-compare]').click();
+  await expect(page.locator('dialog.dlg .cmp')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.locator('[data-qr]').click();
+  await expect(page.locator('dialog.dlg .qr-img svg')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.goto('/#/quiz');
+  await page.locator('[data-qmode=flash]').click();
+  await page.locator('[data-fflip]').click();
+  await page.locator('[data-fknow]').click();
+  await expect(page.locator('.flash-card')).toBeVisible();
+  await page.goto('/#/vso');
+  await page.locator('#variant-topic').selectOption('t14');
+  await page.locator('[data-gen-variant]').click();
+  await expect(page.locator('.variant .vq li')).toHaveCount(3);
+  await expect(page.locator('.variant .vsrc')).not.toHaveCount(0);
+  expect(errs).toEqual([]);
+});

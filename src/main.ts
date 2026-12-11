@@ -12,6 +12,7 @@ import { isPlaying, play, renderTimeline, rebuild as rebuildTimeline, selectEven
 import { quizClick, quizReset, renderQuiz } from './quiz';
 import { renderCredits, renderVso } from './pages';
 import { renderBorders } from './borders';
+import { openCompare, openQr, variantHtml } from './extras';
 import { registerSW } from 'virtual:pwa-register';
 
 // ---------- хранение настроек ----------
@@ -278,6 +279,9 @@ document.addEventListener('click', (e) => {
       },
     );
   } else if (el.hasAttribute('data-print')) window.print();
+  else if (el.hasAttribute('data-compare') && state.selected) openCompare(state.selected);
+  else if (el.hasAttribute('data-qr') && state.selected) openQr(state.selected);
+  else if (el.hasAttribute('data-gen-variant')) $('#variant-out').innerHTML = variantHtml(($('#variant-topic') as HTMLSelectElement).value);
   else if (el.hasAttribute('data-journey')) {
     const p = state.selected ? byId.get(state.selected) : null;
     if (p) toggleJourney(p);
@@ -367,6 +371,7 @@ document.addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => {
   const tgt = e.target as HTMLElement;
   if (e.key === 'Escape') {
+    if (document.querySelector('dialog[open]')) return;
     if (document.body.classList.contains('side-open')) document.body.classList.remove('side-open');
     else if (state.selected) select(null);
   } else if ((e.key === 'Enter' || e.key === ' ') && tgt.matches('[data-sheet-toggle]')) {

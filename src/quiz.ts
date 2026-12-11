@@ -5,7 +5,7 @@ import { t, tx, txs } from './i18n';
 import { $, distKm, sample, shuffle } from './ui';
 import { enableOfflineBase } from './offline-base';
 
-type Mode = 'who' | 'map' | 'chrono' | 'cards';
+type Mode = 'who' | 'map' | 'chrono' | 'cards' | 'flash';
 const N = 8;
 
 interface Choice {
@@ -70,7 +70,39 @@ function chronoQuestion(): Q {
   return { kind: 'chrono', items: sample(pool, 4) };
 }
 
+// ---------- карточки для повторения ----------
+let flash: { deck: Person[]; known: number; total: number; flipped: boolean } | null = null;
+function startFlash() {
+  const deck = shuffle(persons);
+  flash = { deck, known: 0, total: deck.length, flipped: false };
+  session = null;
+  renderFlash();
+}
+function renderFlash() {
+  const root = $('#view-quiz');
+  const f = flash!;
+  if (!f.deck.length) {
+    root.innerHTML = `<div class="page quiz result"><h2>${t('allKnown')}</h2><p class="big-score">${f.known}<small> / ${f.total}</small></p><p><button class="btn" data-qmode="flash">${t('again')}</button> <button class="btn ghost" data-qmenu>${t('toMenu')}</button></p></div>`;
+    return;
+  }
+  const p = f.deck[0];
+  const sents = tx(p.contribution).split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+  root.innerHTML = `<div class="page quiz"><div class="q-head"><span>${t('left')}: ${f.deck.length}</span><span class="pill">${t('know')}: ${f.known}</span><button class="link-btn" data-qmenu>${t('toMenu')}</button></div>
+    <div class="flash"><div class="flash-card">${
+      f.flipped
+        ? `<div class="back"><p><b>${esc(tx(p.name))}</b> (${p.born}–${p.died ?? ''})</p><p>${esc(tx(p.role))}</p><p>${esc(sents)}</p><p class="origin">${esc(p.textbookRefs)}</p></div>`
+        : `<h3>${esc(tx(p.name))}</h3><p>${p.born}–${p.died ?? ''} · ${p.grade} ${t('grade')}</p>`
+    }</div></div>
+    <div class="flash-btns">${
+      f.flipped
+        ? `<button class="btn" data-fknow>✔ ${t('know')}</button><button class="btn ghost" data-frepeat>↻ ${t('repeat')}</button>`
+        : `<button class="btn" data-fflip>${t('flip')}</button>`
+    }</div></div>`;
+}
+
 function start(mode: Mode) {
+  if (mode === 'flash') return startFlash();
+  flash = null;
   const qs: Q[] = [];
   if (mode === 'who') sample(persons, N).forEach((p) => qs.push(whoQuestion(p)));
   else if (mode === 'cards') for (let i = 0; i < N; i++) qs.push(cardsQuestion());
@@ -94,6 +126,7 @@ function menu() {
       ${card('map', t('quizMap'), t('quizMapText'), '📍')}
       ${card('chrono', t('quizChrono'), t('quizChronoText'), '⏳')}
       ${card('cards', t('quizCards'), t('quizCardsText'), '✅')}
+      ${card('flash', t('quizFlash'), t('quizFlashText'), '🗂')}
     </div>
     <p><button class="btn ghost" data-board>${t('classMode')}</button></p>`;
 }
@@ -104,6 +137,7 @@ function render() {
     qmap.remove();
     qmap = null;
   }
+  if (flash && !session) return renderFlash();
   if (!session) {
     root.innerHTML = `<div class="page quiz">${menu()}</div>`;
     return;
@@ -202,8 +236,22 @@ export function quizClick(el: HTMLElement): boolean {
     start(el.dataset.qmode as Mode);
     return true;
   }
+  if (el.hasAttribute('data-fflip') && flash) {
+    flash.flipped = true;
+    renderFlash();
+    return true;
+  }
+  if ((el.hasAttribute('data-fknow') || el.hasAttribute('data-frepeat')) && flash) {
+    const c = flash.deck.shift()!;
+    if (el.hasAttribute('data-fknow')) flash.known++;
+    else flash.deck.push(c);
+    flash.flipped = false;
+    renderFlash();
+    return true;
+  }
   if (el.hasAttribute('data-qmenu')) {
     session = null;
+    flash = null;
     render();
     return true;
   }
@@ -246,5 +294,6 @@ export function quizClick(el: HTMLElement): boolean {
 
 export const quizReset = () => {
   session = null;
+  flash = null;
 };
 export const quizSessionActive = () => !!session;

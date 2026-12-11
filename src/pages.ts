@@ -1,6 +1,7 @@
 import { byId, esc, persons } from './data';
 import { getLang, t, tx } from './i18n';
 import { $ } from './ui';
+import { topicOptions, variantHtml } from './extras';
 
 type B = { kk: string; ru: string };
 const T = (b: B) => b[getLang()] || b.kk;
@@ -88,6 +89,12 @@ export function renderVso() {
         <li>${cardLink('bekmakhanov')}, ${cardLink('kunayev')}, ${cardLink('baitursynuly')}, ${cardLink('bokeikhanov')}</li>
       </ul>
       <p><a class="btn" href="#/quiz">${t('navQuiz')} →</a></p>
+    </section>
+
+    <section class="variant-box"><h3>${t('variantTitle')}</h3>
+      <p>${t('variantText')}</p>
+      <p><label class="sr-only" for="variant-topic">${t('anyTopic')}</label><select id="variant-topic">${topicOptions()}</select> <button class="btn" data-gen-variant>${t('variantBtn')}</button></p>
+      <div id="variant-out"></div>
     </section>
   </div>`;
   $('#view-vso').innerHTML = html;

@@ -313,9 +313,34 @@ th { background: var(--mint); }
   .card[data-sheet='half'] { height: 70vh; }
 }
 
+/* ---------- диалоги, сравнение, вариант ВСО ---------- */
+dialog.dlg { border: 0; border-radius: 16px; padding: 0; max-width: min(92vw, 34rem); width: 100%; background: var(--card); color: var(--ink); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+dialog.dlg.wide { max-width: min(96vw, 60rem); }
+dialog.dlg::backdrop { background: rgba(8, 30, 26, 0.55); }
+.dlg-in { position: relative; padding: 1.2rem 1.4rem 1.4rem; }
+.dlg-in h2 { margin: 0 2rem 0.6rem 0; color: var(--green); font-size: 1.2rem; }
+.dlg-in .close { position: absolute; right: 0.8rem; top: 0.8rem; }
+.qr-img { width: min(16rem, 70vw); margin: 0.5rem auto; background: #fff; padding: 0.5rem; border-radius: 8px; }
+.qr-img svg { width: 100%; height: auto; display: block; }
+.url { word-break: break-all; font-size: 0.8rem; text-align: center; color: var(--muted); }
+.cmp th, .cmp td { vertical-align: top; }
+.cmp thead th { background: var(--green); color: #fff; }
+.cmp tbody th { width: 9rem; background: var(--mint); }
+.f { display: grid; gap: 0.2rem; font-size: 0.85rem; font-weight: 600; margin: 0.3rem 0 0.8rem; }
+.f select, .variant-box select { width: 100%; max-width: 38rem; padding: 0.45rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
+.variant .vsrc { margin: 0.6rem 0; }
+.variant h4 { margin: 0.8rem 0 0.2rem; }
+.variant .vq li, .variant ol li { margin: 0.5rem 0; }
+.flash { perspective: 900px; margin: 1rem 0; }
+.flash-card { min-height: 15rem; border: 2px solid var(--green-2); border-radius: 18px; background: var(--mint); padding: 1.4rem; display: grid; gap: 0.6rem; align-content: center; text-align: center; font-size: 1.1rem; }
+.flash-card h3 { margin: 0; font-size: 1.6rem; color: var(--green); }
+.flash-card .back { text-align: left; font-size: 0.98rem; }
+.flash-btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
 /* ---------- печать ---------- */
 @media print {
   body { display: block; height: auto; background: #fff; color: #000; }
+  dialog.dlg { position: static; box-shadow: none; }
   .top, .hero, .sidebar, .map-wrap, .fab, .card-tools, .sheet-handle, #toast, .layout > #list-toggle, #view-quiz, #view-vso, #view-credits, .skip { display: none !important; }
   .layout { display: block; height: auto; overflow: visible; }
   main { overflow: visible; }

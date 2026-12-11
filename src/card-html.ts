@@ -42,9 +42,11 @@ export function cardHtml(p: Person, ctx: CardCtx = defaultCtx): string {
     .map((s) => {
       const names = s.places.map((k) => (ctx.places[k] ? tx(ctx.places[k].name) : '')).filter(Boolean).join(', ');
       const text = txs(s.text, s.textRu);
+      const first = (names.split(/[ ,(]/)[0] || '').toLowerCase();
+      const dup = !names || (first.length > 2 && text.toLowerCase().startsWith(first));
       const approx = s.places.some((k) => ctx.places[k]?.approx);
       return `<li><button class="step-btn" data-step="${s.n}" ${s.places.length ? '' : 'disabled'} aria-label="${t('seeOnMap')}: ${s.n}"><b>${s.n}</b></button>
-        <span>${s.year ? `<em class="yr">${s.year}</em>` : ''}${names ? `<b class="pl">${esc(names)}${approx ? ` <i>(${t('approx')})</i>` : ''}</b> — ` : ''}${esc(text)}</span></li>`;
+        <span>${s.year ? `<em class="yr">${s.year}</em>` : ''}${!dup ? `<b class="pl">${esc(names)}${approx ? ` <i>(${t('approx')})</i>` : ''}</b> — ` : ''}${esc(text)}</span></li>`;
     })
     .join('');
   const related = p.related
@@ -74,6 +76,8 @@ export function cardHtml(p: Person, ctx: CardCtx = defaultCtx): string {
     <div class="card-tools">
       <button class="tool" data-share title="${t('share')}" aria-label="${t('share')}">🔗 <span>${t('share')}</span></button>
       <button class="tool" data-print title="${t('print')}" aria-label="${t('print')}">🖨 <span>${t('print')}</span></button>
+      <button class="tool" data-compare title="${t('compare')}" aria-label="${t('compare')}">⇄ <span>${t('compare')}</span></button>
+      <button class="tool" data-qr title="${t('qr')}" aria-label="${t('qr')}">▦ <span>${t('qr')}</span></button>
       <button class="tool" data-journey aria-label="${t('journey')}" title="${t('journey')}">▶ <span>${t('journey')}</span></button>
       <button class="close" aria-label="${t('close')}" data-close>×</button>
     </div>
