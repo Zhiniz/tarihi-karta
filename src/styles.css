@@ -143,7 +143,7 @@ main { flex: 1; min-height: 0; position: relative; outline: none; }
 .cap-star { position: absolute; transform: translate(-50%, -50%); font-size: 26px; color: #f59e0b; text-shadow: 0 0 3px #000, 0 0 6px #fff; }
 .cap-label { position: absolute; left: 16px; top: -12px; white-space: nowrap; background: rgba(255, 255, 255, 0.92); color: #12302a; border: 1px solid #f59e0b; border-radius: 6px; padding: 1px 6px; font-size: 12px; font-weight: 700; }
 .cap-label small { margin-left: 4px; font-weight: 400; }
-.note-pin span { position: absolute; transform: translate(-50%, -50%); width: 150px; text-align: center; background: rgba(255, 246, 230, 0.95); color: #5b3500; border: 1px dashed #b45309; border-radius: 8px; padding: 2px 5px; font-size: 10px; line-height: 1.2; }
+.note-pin span { position: absolute; transform: translate(-50%, -50%); width: 190px; text-align: center; background: rgba(255, 246, 230, 0.95); color: #5b3500; border: 1px dashed #b45309; border-radius: 8px; padding: 2px 5px; font-size: 10px; line-height: 1.2; }
 .note-pin small { display: block; font-style: italic; opacity: 0.8; }
 .country-label span { position: absolute; transform: translate(-50%, -50%); color: #55695f; font-weight: 600; font-size: 12px; text-shadow: 0 0 3px #fff; white-space: nowrap; }
 .leaflet-tooltip { font-size: 0.85rem; }

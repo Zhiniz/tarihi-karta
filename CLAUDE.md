@@ -10,6 +10,12 @@
 - `npm test` = валидатор данных (`scripts/validate-data.mjs`) + `tsc` + `vite build`. **Перед каждым коммитом `npm test` должен проходить.**
 - `base: './'` в `vite.config.ts` — не менять (нужно для Pages и для открытия без сервера).
 
+## Структура кода (после этапов 1–7)
+- `src/main.ts` — маршрутизация (`#/`, `#/p/<id>`, `#/place/<key>`, `#/topic/<id>`, `#/quiz`, `#/vso`, `#/credits`) и обработчики; `map.ts` (Leaflet, аватары, путь), `sidebar.ts` + `filters.ts` (поиск/фильтры/режимы), `card-html.ts` + `card.ts` (карточка, мобильная шторка), `timeline.ts`, `quiz.ts`, `pages.ts` (ВСО, авторские права), `extras.ts` (сравнение, QR, вариант ВСО), `borders.ts` (схема столиц), `offline-base.ts` (world-atlas), `admin.ts` (+`admin.html`, страница учителя).
+- Данные: `src/data/{persons,places,topics,events}.json`; правила и формат — `docs/DATA_SPEC.md`. Валидатор `scripts/validate-data.mjs` (+`lib-data.mjs`) проверяет, что `sourceExcerpt.text.kk` дословно найден в учебнике на `book/page`.
+- Инструменты: `scripts/tb.mjs` (поиск по учебникам), `scripts/a11y.mjs` (axe), `scripts/shot.mjs` (скриншот), `npm run e2e` (Playwright, локально; в CI только `npm test`).
+- Номер PDF-бет в `materials/*.md` = печатная страница учебника.
+
 ## Материалы (единственный источник фактов)
 - `materials/textbook-9.md`, `materials/textbook-10.md` — учебники НИШ постранично (маркер `=== PDF-бет N ===`). Файлы большие: **ищи через grep**, не читай целиком.
 - `materials/vso-spec-2026-2027.md` — спецификация ВСО 10 класса (формат экзамена, критерии, образцы вопросов).
