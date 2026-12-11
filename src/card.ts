@@ -19,6 +19,7 @@ export function toggleJourney(p: Person) {
   const stepsWithPlace = p.path.filter((s) => s.places.length);
   if (!stepsWithPlace.length) return;
   journeyStep = 0;
+  if (window.matchMedia('(max-width: 800px)').matches) setSheet('peek');
   const b = document.querySelector<HTMLElement>('[data-journey]');
   if (b) b.innerHTML = `⏸ <span>${t('stopJourney')}</span>`;
   const go = () => {

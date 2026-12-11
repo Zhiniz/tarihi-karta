@@ -182,3 +182,30 @@ test('полировка: сравнение, QR, карточки повтор�
   await expect(page.locator('.variant .vsrc')).not.toHaveCount(0);
   expect(errs).toEqual([]);
 });
+
+test.describe('мобильная версия', () => {
+  test.use({ viewport: { width: 390, height: 800 } });
+  test('карточка — выдвижная панель, карта остаётся видимой; список открывается кнопкой', async ({ page }) => {
+    const errs = watchErrors(page);
+    await page.goto('/#/p/auezov');
+    const card = page.locator('#card');
+    await expect(card).toHaveClass(/open/);
+    await expect(page.locator('#map')).toBeVisible();
+    const h = async () => (await card.boundingBox())!.height;
+    const half = await h();
+    await page.locator('[data-sheet-toggle]').click(); // half → full
+    await expect.poll(h).toBeGreaterThan(half);
+    await page.locator('[data-sheet-toggle]').click(); // full → peek
+    await expect.poll(h).toBeLessThan(half);
+    await page.locator('[data-close]').click();
+    await expect(page.locator('#card.open')).toHaveCount(0);
+    await page.locator('#list-toggle').click();
+    await expect(page.locator('#sidebar')).toBeInViewport();
+    await page.locator('#list .item').first().click();
+    await expect(page.locator('#card.open h2')).toBeVisible();
+    // горизонтального переполнения нет
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    expect(overflow).toBe(false);
+    expect(errs).toEqual([]);
+  });
+});
