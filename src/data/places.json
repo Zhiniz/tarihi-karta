@@ -1,0 +1,596 @@
+{
+  "aktobe": {
+    "name": {
+      "kk": "Ақтөбе",
+      "ru": ""
+    },
+    "lat": 50.283,
+    "lng": 57.167,
+    "approx": false
+  },
+  "almaty": {
+    "name": {
+      "kk": "Алматы",
+      "ru": ""
+    },
+    "lat": 43.238,
+    "lng": 76.946,
+    "approx": false
+  },
+  "arkhangelsk": {
+    "name": {
+      "kk": "Архангельск",
+      "ru": ""
+    },
+    "lat": 64.539,
+    "lng": 40.516,
+    "approx": false
+  },
+  "astana": {
+    "name": {
+      "kk": "Ақмола (Астана)",
+      "ru": ""
+    },
+    "lat": 51.169,
+    "lng": 71.449,
+    "approx": false
+  },
+  "b_auezov": {
+    "name": {
+      "kk": "Қасқабұлақ, Абай ауданы",
+      "ru": ""
+    },
+    "lat": 49.05,
+    "lng": 79.3,
+    "approx": true
+  },
+  "b_baitursynuly": {
+    "name": {
+      "kk": "Тосын болысы, Жангелдин ауданы",
+      "ru": ""
+    },
+    "lat": 50.1,
+    "lng": 64.4,
+    "approx": true
+  },
+  "b_bekmakhanov": {
+    "name": {
+      "kk": "Баянауыл өңірі",
+      "ru": ""
+    },
+    "lat": 50.7,
+    "lng": 75.6,
+    "approx": true
+  },
+  "b_bokeikhanov": {
+    "name": {
+      "kk": "Тоқырауын болысы (Қарқаралы уезі)",
+      "ru": ""
+    },
+    "lat": 47.95,
+    "lng": 74.9,
+    "approx": true
+  },
+  "b_dulatuly": {
+    "name": {
+      "kk": "Қызбел болысы, Жангелдин ауданы",
+      "ru": ""
+    },
+    "lat": 49.95,
+    "lng": 64.1,
+    "approx": true
+  },
+  "b_imanov": {
+    "name": {
+      "kk": "Қайдауыл болысы, Амангелді ауданы",
+      "ru": ""
+    },
+    "lat": 50.18,
+    "lng": 65.19,
+    "approx": true
+  },
+  "b_kaldayakov": {
+    "name": {
+      "kk": "Шәмші ауылы, Отырар ауданы",
+      "ru": ""
+    },
+    "lat": 42.62,
+    "lng": 68.42,
+    "approx": true
+  },
+  "b_kashaubaev": {
+    "name": {
+      "kk": "Дегелең, Абыралы",
+      "ru": ""
+    },
+    "lat": 49.8,
+    "lng": 78.0,
+    "approx": true
+  },
+  "b_kenesary": {
+    "name": {
+      "kk": "Көкшетау өңірі",
+      "ru": ""
+    },
+    "lat": 53.28,
+    "lng": 69.39,
+    "approx": true
+  },
+  "b_magauin": {
+    "name": {
+      "kk": "Шұбартау ауданы",
+      "ru": ""
+    },
+    "lat": 48.9,
+    "lng": 78.2,
+    "approx": true
+  },
+  "b_makatayev": {
+    "name": {
+      "kk": "Қарасаз, Райымбек ауданы",
+      "ru": ""
+    },
+    "lat": 42.95,
+    "lng": 79.42,
+    "approx": true
+  },
+  "b_momyshuly": {
+    "name": {
+      "kk": "Мыңбұлақ, Жуалы ауданы",
+      "ru": ""
+    },
+    "lat": 42.87,
+    "lng": 70.55,
+    "approx": true
+  },
+  "b_munaitpasuly": {
+    "name": {
+      "kk": "Қараөткел, Ақмола облысы",
+      "ru": ""
+    },
+    "lat": 51.3,
+    "lng": 71.5,
+    "approx": true
+  },
+  "b_murtaza": {
+    "name": {
+      "kk": "Талапты, Жуалы ауданы",
+      "ru": ""
+    },
+    "lat": 42.85,
+    "lng": 70.8,
+    "approx": true
+  },
+  "b_ryskulbekov": {
+    "name": {
+      "kk": "Бірлік, Мойынқұм ауданы",
+      "ru": ""
+    },
+    "lat": 44.1,
+    "lng": 72.7,
+    "approx": true
+  },
+  "b_satbayev": {
+    "name": {
+      "kk": "Баянауыл ауданы",
+      "ru": ""
+    },
+    "lat": 50.79,
+    "lng": 75.7,
+    "approx": true
+  },
+  "b_shakhanov": {
+    "name": {
+      "kk": "Қасқасу ауылы",
+      "ru": ""
+    },
+    "lat": 42.13,
+    "lng": 70.07,
+    "approx": true
+  },
+  "b_shokai": {
+    "name": {
+      "kk": "Наршоқы, Ақмешіт уезі",
+      "ru": ""
+    },
+    "lat": 44.7,
+    "lng": 65.8,
+    "approx": true
+  },
+  "b_tashenev": {
+    "name": {
+      "kk": "Танағұл, Аршалы ауданы",
+      "ru": ""
+    },
+    "lat": 50.85,
+    "lng": 72.2,
+    "approx": true
+  },
+  "b_yermekov": {
+    "name": {
+      "kk": "Қарқаралы уезі",
+      "ru": ""
+    },
+    "lat": 49.2,
+    "lng": 75.0,
+    "approx": true
+  },
+  "b_zhumabaev": {
+    "name": {
+      "kk": "Сасықкөл, М. Жұмабаев ауданы",
+      "ru": ""
+    },
+    "lat": 54.83,
+    "lng": 70.5,
+    "approx": true
+  },
+  "balkhash": {
+    "name": {
+      "kk": "Балқаш, Қоңырат",
+      "ru": ""
+    },
+    "lat": 46.95,
+    "lng": 75.0,
+    "approx": true
+  },
+  "batpakkara": {
+    "name": {
+      "kk": "Батпаққара",
+      "ru": ""
+    },
+    "lat": 49.9,
+    "lng": 65.6,
+    "approx": true
+  },
+  "berlin": {
+    "name": {
+      "kk": "Берлин",
+      "ru": ""
+    },
+    "lat": 52.52,
+    "lng": 13.405,
+    "approx": false
+  },
+  "bishkek": {
+    "name": {
+      "kk": "Бішкек",
+      "ru": ""
+    },
+    "lat": 42.874,
+    "lng": 74.57,
+    "approx": false
+  },
+  "bodaibo": {
+    "name": {
+      "kk": "Бодайбо",
+      "ru": ""
+    },
+    "lat": 57.85,
+    "lng": 114.19,
+    "approx": false
+  },
+  "buenos": {
+    "name": {
+      "kk": "Буэнос-Айрес",
+      "ru": ""
+    },
+    "lat": -34.604,
+    "lng": -58.382,
+    "approx": false
+  },
+  "frankfurt": {
+    "name": {
+      "kk": "Франкфурт-на-Майне (Германия)",
+      "ru": ""
+    },
+    "lat": 50.11,
+    "lng": 8.682,
+    "approx": true
+  },
+  "goteborg": {
+    "name": {
+      "kk": "Гётеборг",
+      "ru": ""
+    },
+    "lat": 57.709,
+    "lng": 11.974,
+    "approx": false
+  },
+  "harbin": {
+    "name": {
+      "kk": "Харбин",
+      "ru": ""
+    },
+    "lat": 45.803,
+    "lng": 126.535,
+    "approx": false
+  },
+  "kalinin": {
+    "name": {
+      "kk": "Калинин майданы",
+      "ru": ""
+    },
+    "lat": 56.86,
+    "lng": 35.91,
+    "approx": true
+  },
+  "karelia": {
+    "name": {
+      "kk": "Карелия (Белбалтлаг)",
+      "ru": ""
+    },
+    "lat": 64.42,
+    "lng": 34.43,
+    "approx": true
+  },
+  "karkaraly": {
+    "name": {
+      "kk": "Қарқаралы",
+      "ru": ""
+    },
+    "lat": 49.411,
+    "lng": 75.474,
+    "approx": false
+  },
+  "kazakh_steppe": {
+    "name": {
+      "kk": "Қазақ даласы (Щербина экспедициясы)",
+      "ru": ""
+    },
+    "lat": 50.3,
+    "lng": 70.0,
+    "approx": true
+  },
+  "kekilik": {
+    "name": {
+      "kk": "Кекілік-Сеңгір (Шу алқабы)",
+      "ru": ""
+    },
+    "lat": 42.84,
+    "lng": 75.3,
+    "approx": true
+  },
+  "kokand": {
+    "name": {
+      "kk": "Қоқан",
+      "ru": ""
+    },
+    "lat": 40.528,
+    "lng": 70.943,
+    "approx": false
+  },
+  "koyandy": {
+    "name": {
+      "kk": "Қоянды жәрмеңкесі",
+      "ru": ""
+    },
+    "lat": 49.55,
+    "lng": 75.25,
+    "approx": true
+  },
+  "maryland": {
+    "name": {
+      "kk": "Мэриленд (АҚШ)",
+      "ru": ""
+    },
+    "lat": 39.0,
+    "lng": -76.7,
+    "approx": true
+  },
+  "moscow": {
+    "name": {
+      "kk": "Мәскеу",
+      "ru": ""
+    },
+    "lat": 55.756,
+    "lng": 37.617,
+    "approx": false
+  },
+  "narynkol": {
+    "name": {
+      "kk": "Нарынқол",
+      "ru": ""
+    },
+    "lat": 42.716,
+    "lng": 80.183,
+    "approx": false
+  },
+  "omsk": {
+    "name": {
+      "kk": "Омбы",
+      "ru": ""
+    },
+    "lat": 54.989,
+    "lng": 73.368,
+    "approx": false
+  },
+  "ordabasy": {
+    "name": {
+      "kk": "Қажымұқан ауылы, Ордабасы ауданы",
+      "ru": ""
+    },
+    "lat": 42.47,
+    "lng": 68.98,
+    "approx": true
+  },
+  "orenburg": {
+    "name": {
+      "kk": "Орынбор",
+      "ru": ""
+    },
+    "lat": 51.768,
+    "lng": 55.097,
+    "approx": false
+  },
+  "otyrar": {
+    "name": {
+      "kk": "Отырар ауданы (Шәуілдір)",
+      "ru": ""
+    },
+    "lat": 42.78,
+    "lng": 68.36,
+    "approx": true
+  },
+  "paris": {
+    "name": {
+      "kk": "Париж",
+      "ru": ""
+    },
+    "lat": 48.857,
+    "lng": 2.352,
+    "approx": false
+  },
+  "pavlodar": {
+    "name": {
+      "kk": "Павлодар",
+      "ru": ""
+    },
+    "lat": 52.287,
+    "lng": 76.967,
+    "approx": false
+  },
+  "petropavl": {
+    "name": {
+      "kk": "Петропавл",
+      "ru": ""
+    },
+    "lat": 54.866,
+    "lng": 69.15,
+    "approx": false
+  },
+  "prague": {
+    "name": {
+      "kk": "Прага",
+      "ru": ""
+    },
+    "lat": 50.075,
+    "lng": 14.438,
+    "approx": false
+  },
+  "ridder": {
+    "name": {
+      "kk": "Риддер",
+      "ru": ""
+    },
+    "lat": 50.344,
+    "lng": 83.513,
+    "approx": false
+  },
+  "semey": {
+    "name": {
+      "kk": "Семей",
+      "ru": ""
+    },
+    "lat": 50.411,
+    "lng": 80.227,
+    "approx": false
+  },
+  "shymkent": {
+    "name": {
+      "kk": "Шымкент",
+      "ru": ""
+    },
+    "lat": 42.317,
+    "lng": 69.596,
+    "approx": false
+  },
+  "south_kz": {
+    "name": {
+      "kk": "Оңтүстік Қазақстан",
+      "ru": ""
+    },
+    "lat": 42.6,
+    "lng": 69.2,
+    "approx": true
+  },
+  "spb": {
+    "name": {
+      "kk": "Санкт-Петербург (Ленинград)",
+      "ru": ""
+    },
+    "lat": 59.939,
+    "lng": 30.316,
+    "approx": false
+  },
+  "tashkent": {
+    "name": {
+      "kk": "Ташкент",
+      "ru": ""
+    },
+    "lat": 41.311,
+    "lng": 69.279,
+    "approx": false
+  },
+  "tomsk": {
+    "name": {
+      "kk": "Томск",
+      "ru": ""
+    },
+    "lat": 56.484,
+    "lng": 84.948,
+    "approx": false
+  },
+  "torgai": {
+    "name": {
+      "kk": "Торғай",
+      "ru": ""
+    },
+    "lat": 49.633,
+    "lng": 63.499,
+    "approx": false
+  },
+  "torgai_steppe": {
+    "name": {
+      "kk": "Торғай даласы",
+      "ru": ""
+    },
+    "lat": 49.3,
+    "lng": 64.8,
+    "approx": true
+  },
+  "tunkoima": {
+    "name": {
+      "kk": "Түнқойма бекеті",
+      "ru": ""
+    },
+    "lat": 49.45,
+    "lng": 64.2,
+    "approx": true
+  },
+  "ufa": {
+    "name": {
+      "kk": "Уфа",
+      "ru": ""
+    },
+    "lat": 54.735,
+    "lng": 55.958,
+    "approx": false
+  },
+  "volokolamsk": {
+    "name": {
+      "kk": "Волоколамск",
+      "ru": ""
+    },
+    "lat": 56.035,
+    "lng": 35.958,
+    "approx": false
+  },
+  "voronezh": {
+    "name": {
+      "kk": "Воронеж",
+      "ru": ""
+    },
+    "lat": 51.672,
+    "lng": 39.184,
+    "approx": false
+  },
+  "zhezkazgan": {
+    "name": {
+      "kk": "Жезқазған",
+      "ru": ""
+    },
+    "lat": 47.786,
+    "lng": 67.714,
+    "approx": false
+  }
+}

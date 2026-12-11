@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Тарихи карта — Қазақстан тарихының тұлғалары картада. НЗМ, 9–10-сынып, ВСО-ға дайындық." />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Тарихи карта — Қазақстан тарихы</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <h1 id="title">Тарихи карта</h1>
+        <p id="subtitle"></p>
+      </div>
+      <div class="langs" role="group" aria-label="Тіл / Язык">
+        <button data-lang="kk">ҚАЗ</button><button data-lang="ru">РУС</button>
+      </div>
+    </header>
+    <main class="layout">
+      <aside class="sidebar">
+        <input id="search" type="search" autocomplete="off" />
+        <div class="filters" role="group">
+          <button data-grade="0"></button><button data-grade="9"></button><button data-grade="10"></button>
+        </div>
+        <h2><span id="persons-h"></span> <span id="count" class="count"></span></h2>
+        <ul id="list" class="list"></ul>
+      </aside>
+      <div class="map-wrap">
+        <div id="map"></div>
+        <button id="reset" class="reset" aria-label="reset">⟲</button>
+      </div>
+      <article id="card" class="card" aria-live="polite"></article>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
