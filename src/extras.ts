@@ -73,12 +73,41 @@ export function openQr(id: string) {
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const shuffle = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 
+/** Границы предложения с учётом инициалов («Ж. Тәшенев»): точка после одной заглавной буквы не считается концом. */
+function sentenceAround(text: string, idx: number): string {
+  const isBoundary = (i: number) => {
+    if (!/[.!?»]/.test(text[i]) || !/\s/.test(text[i + 1] ?? '')) return false;
+    if (text[i] === '.' && /\p{Lu}/u.test(text[i - 1] ?? '') && (i < 2 || /[\s«(]/.test(text[i - 2]))) return false;
+    return true;
+  };
+  let start = 0;
+  for (let i = 0; i < idx; i++) if (isBoundary(i)) start = i + 2;
+  let end = text.length;
+  for (let i = idx; i < text.length; i++) if (isBoundary(i)) {
+    end = i + 1;
+    break;
+  }
+  return text.slice(start, end);
+}
+const clean = (q: string) =>
+  q
+    .replace(/^\s*\d\)\s*/, '')
+    .replace(/\s*\(\d+\.\d+\.\d+\.\d+\)/g, '')
+    .replace(/[«»]/g, '')
+    .replace(/[.\s]+$/, '')
+    .trim();
+
 function cQuestion(p: Person): string {
-  const m = p.vsoQuestion.kk.match(/[«"]?([^.»]*рөліне баға беріңіз)[^.»]*/);
-  const mr = p.vsoQuestion.ru.match(/[«"]?([^.»]*[Оо]цените[^.»]*)/);
-  const q = getLang() === 'ru' ? mr?.[1] : m?.[1];
-  if (q) return `${q.trim()}. ${getLang() === 'ru' ? 'Используйте источники и собственные знания, чтобы обосновать ответ.' : 'Дереккөздер мен өз біліміңізді пайдалана отырып жауабыңызды түсіндіріңіз.'}`;
-  return getLang() === 'ru' ? `Оцените роль личности «${tx(p.name)}». Используйте источники и собственные знания.` : `«${tx(p.name)}» тұлғасының рөліне баға беріңіз. Дереккөздер мен өз біліміңізді пайдаланыңыз.`;
+  const ru = getLang() === 'ru';
+  const txt = ru ? p.vsoQuestion.ru : p.vsoQuestion.kk;
+  const needle = ru ? /[Оо]цените/ : /рөліне баға беріңіз/;
+  const m = needle.exec(txt);
+  if (m) {
+    let q = clean(sentenceAround(txt, m.index)).replace(/^[^\p{L}«]+/u, '').replace(/^.*?(?:балл\)|нұсқа[^:]*):\s*/i, '');
+    q = q.replace(/\.?\s*(Дереккөздер|Используйте|Используя).*$/s, '');
+    if (q.length > 25 && !/^\p{Ll}/u.test(q)) return `${q}. ${ru ? 'Используйте источники и собственные знания, чтобы обосновать ответ.' : 'Дереккөздер мен өз біліміңізді пайдалана отырып жауабыңызды түсіндіріңіз.'}`;
+  }
+  return ru ? `Оцените роль личности «${tx(p.name)}». Используйте источники и собственные знания.` : `«${tx(p.name)}» тұлғасының рөліне баға беріңіз. Дереккөздер мен өз біліміңізді пайдаланыңыз.`;
 }
 const essayClaim = (p: Person) => {
   const kk = p.vsoQuestion.kk.match(/«([^»]{8,})»[^«»]{0,12}Сіз бұл пікірмен/)?.[1];

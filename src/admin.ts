@@ -206,7 +206,7 @@ function renderPending() {
 const inp = (path: string, label: string, p: Person, type = 'text') =>
   `<label class="f">${label}<input data-f="${path}" type="${type}" value="${esc(String(getPath(p, path) ?? ''))}"></label>`;
 const area = (path: string, label: string, p: Person, rows = 3) =>
-  `<label class="f">${label}<textarea data-f="${path}" rows="${rows}">${esc(String(getPath(p, path) ?? ''))}</textarea></label>`;
+  `<label class="f">${label}<textarea data-f="${path}" aria-label="${path}" rows="${rows}">${esc(String(getPath(p, path) ?? ''))}</textarea></label>`;
 const pair = (base: string, label: string, p: Person, rows = 3) =>
   `<div class="pair"><div><b>${label} (kk)</b>${area(base + '.kk', '', p, rows)}</div><div><b>${label} (ru)</b>${area(base + '.ru', '', p, rows)}</div></div>`;
 
@@ -265,7 +265,7 @@ function renderForm() {
     ${pair('twoSided', L10({ kk: 'Екі жақты бағалау сұрағы', ru: 'Вопрос для двусторонней оценки' }), p)}
     ${pair('vsoQuestion', L10({ kk: 'ВСО форматындағы сұрақ', ru: 'Вопрос в формате ВСО' }), p)}
     <h3>${L10({ kk: 'Дереккөз үзіндісі', ru: 'Фрагмент источника' })}</h3>
-    <div class="pair"><div><b>${L10({ kk: 'Үзінді (kk, оқулықтан сөзбе-сөз)', ru: 'Цитата (kk, дословно из учебника)' })}</b><textarea data-src="text.kk" rows="4">${esc(se.text.kk)}</textarea></div><div><b>${L10({ kk: 'Аударма (ru)', ru: 'Перевод (ru)' })}</b><textarea data-src="text.ru" rows="4">${esc(se.text.ru)}</textarea></div></div>
+    <div class="pair"><div><b>${L10({ kk: 'Үзінді (kk, оқулықтан сөзбе-сөз)', ru: 'Цитата (kk, дословно из учебника)' })}</b><textarea data-src="text.kk" aria-label="source kk" rows="4">${esc(se.text.kk)}</textarea></div><div><b>${L10({ kk: 'Аударма (ru)', ru: 'Перевод (ru)' })}</b><textarea data-src="text.ru" aria-label="source ru" rows="4">${esc(se.text.ru)}</textarea></div></div>
     <div class="pair"><input data-src="origin.kk" placeholder="origin kk (9-сынып оқулығы, 55-б.)" value="${esc(se.origin.kk)}"><input data-src="origin.ru" placeholder="origin ru" value="${esc(se.origin.ru)}"></div>
     <div class="pair"><label class="f small">book<select data-src="book"><option ${se.book === '9' ? 'selected' : ''}>9</option><option ${se.book === '10' ? 'selected' : ''}>10</option><option value="vso" ${se.book === 'vso' ? 'selected' : ''}>vso</option></select></label><label class="f small">page<input data-src="page" type="number" value="${se.page}"></label></div>
     <h3>${L10({ kk: 'Өзін-өзі тексеру (3 тест)', ru: 'Самопроверка (3 теста)' })}</h3>
