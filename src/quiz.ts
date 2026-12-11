@@ -221,7 +221,7 @@ function mountQuizMap(q: Extract<Q, { kind: 'map' }>) {
     const d = distKm([e.latlng.lat, e.latlng.lng], [target.lat, target.lng]);
     const pts = Math.max(0, Math.round(100 * (1 - d / 800)));
     session.score += pts;
-    L.marker(e.latlng).addTo(qmap!);
+    L.circleMarker(e.latlng, { radius: 8, color: '#7f1d1d', fillColor: '#ef4444', fillOpacity: 0.9 }).addTo(qmap!);
     L.circleMarker([target.lat, target.lng], { radius: 9, color: '#0f766e', fillColor: '#14b8a6', fillOpacity: 0.9 }).addTo(qmap!).bindTooltip(tx(target.name), { permanent: true, direction: 'top' });
     L.polyline([e.latlng, [target.lat, target.lng]], { color: '#b91c1c', dashArray: '5 5' }).addTo(qmap!);
     qmap!.fitBounds(L.latLngBounds([e.latlng, [target.lat, target.lng]]).pad(0.5), { maxZoom: 8 });
