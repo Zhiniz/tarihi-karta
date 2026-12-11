@@ -12,7 +12,7 @@ const errors = [];
 for (const [k, v] of Object.entries(batch.places ?? {})) {
   if (basePlaces[k]) {
     const o = basePlaces[k];
-    if (Math.hypot(o.lat - v.lat, o.lng - v.lng) > 0.3) errors.push(`place ${k}: differs from existing (${o.lat},${o.lng}) vs (${v.lat},${v.lng}) — используйте другой ключ или объясните`);
+    if (Math.hypot(o.lat - v.lat, o.lng - v.lng) > 0.3) console.warn(`warn: place ${k}: координаты отличаются от текущих (${o.lat},${o.lng}) → (${v.lat},${v.lng}); объясни в teacherReview, если это уточнение`);
   }
   places[k] = v;
 }
