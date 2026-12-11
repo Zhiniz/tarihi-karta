@@ -129,7 +129,7 @@ export function showPersons(list: Person[], selectedId: string | null) {
     const marker = L.marker(base, {
       icon: L.divIcon({
         className: `pm${dim ? ' dim' : ''}${selectedId === p.id ? ' sel' : ''}`,
-        html: avatarHtml(p),
+        html: avatarHtml(p, 'm', false),
         iconSize: [46, 46],
         iconAnchor: [23, 23],
       }),

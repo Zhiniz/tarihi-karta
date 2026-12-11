@@ -89,6 +89,7 @@ export function cardHtml(p: Person, ctx: CardCtx = defaultCtx): string {
         <p class="cat"><span class="dot" style="background:${color}"></span>${esc(catName(p.category))}</p>
         ${p.verified ? '' : `<span class="badge">${t('notVerified')}</span>`}</div>
     </header>
+    ${p.portrait ? `<p class="photo-credit">${t('photo')}: ${esc(p.portrait.credit)}, ${esc(p.portrait.license)} · <a href="#/credits">${t('navCredits')}</a></p>` : ''}
     ${ruNote}
     ${section(t('curriculum'), topicRows ? `<ul class="topics">${topicRows}</ul>` : '')}
     ${section(t('bio'), tx(p.bio) ? `<p>${esc(tx(p.bio))}</p>` : '')}

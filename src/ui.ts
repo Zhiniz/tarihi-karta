@@ -6,10 +6,10 @@ import { tx } from './i18n';
 export const $ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
 export const $$ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
 
-export function avatarHtml(p: Person, size: 'm' | 'l' | 's' = 'm') {
+export function avatarHtml(p: Person, size: 'm' | 'l' | 's' = 'm', lazy = true) {
   const color = CATEGORY_COLORS[p.category] ?? '#0f766e';
   const inner = p.portrait
-    ? `<img src="${esc(p.portrait.src)}" alt="" loading="lazy" decoding="async">`
+    ? `<img src="${esc(p.portrait.src)}" alt="" ${lazy ? 'loading="lazy" ' : ''}decoding="async">`
     : `<span aria-hidden="true">${esc(initials(tx(p.name)))}</span>`;
   return `<span class="avatar avatar-${size}" style="--c:${color}">${inner}</span>`;
 }
